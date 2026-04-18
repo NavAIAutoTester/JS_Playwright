@@ -1,0 +1,26 @@
+{
+  "admin": {
+    "username": "Admin",
+    "password": "admin123",
+    "role": "Admin"
+  },
+  "invalidUser": {
+    "username": "invalidUser",
+    "password": "wrongPass",
+    "role": "ESS"
+  },
+  "emptyUser": {
+    "username": "",
+    "password": ""
+  },
+  "newEmployee": {
+    "firstName": "John",
+    "middleName": "Michael",
+    "lastName": "Doe",
+    "employeeId": "EMP001"
+  },
+  "searchEmployee": {
+    "name": "Admin",
+    "id": "0001"
+  }
+}

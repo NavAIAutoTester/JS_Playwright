@@ -1,0 +1,32 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# Test artifacts
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+screenshots/
+videos/
+*.png
+*.mp4
+*.webm
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

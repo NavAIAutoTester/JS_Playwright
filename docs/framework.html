@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playwright JS Framework — Documentation</title>
+  <style>
+    :root {
+      --primary: #e05e00;
+      --secondary: #1a1a2e;
+      --accent: #16213e;
+      --text: #222;
+      --bg: #f8f9fa;
+      --card: #fff;
+      --border: #dde1e7;
+      --code-bg: #1e1e2e;
+      --code-text: #cdd6f4;
+      --green: #40c057;
+      --blue: #228be6;
+      --purple: #7950f2;
+      --yellow: #fab005;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    header { background: linear-gradient(135deg, var(--secondary), var(--primary)); color: #fff; padding: 48px 32px; text-align: center; }
+    header h1 { font-size: 2.6rem; margin-bottom: 8px; }
+    header p { font-size: 1.1rem; opacity: 0.9; }
+    nav { background: var(--accent); padding: 0 24px; display: flex; flex-wrap: wrap; gap: 4px; }
+    nav a { color: #cdd; padding: 12px 16px; text-decoration: none; font-size: 0.9rem; border-bottom: 3px solid transparent; transition: all 0.2s; }
+    nav a:hover { color: #fff; border-bottom-color: var(--primary); }
+    main { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+    section { margin-bottom: 48px; }
+    h2 { font-size: 1.7rem; color: var(--secondary); border-left: 5px solid var(--primary); padding-left: 14px; margin-bottom: 20px; }
+    h3 { font-size: 1.2rem; color: var(--accent); margin: 20px 0 10px; }
+    h4 { font-size: 1rem; color: var(--primary); margin: 16px 0 8px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 8px 0 16px 24px; }
+    li { margin-bottom: 6px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 24px; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; margin: 2px; }
+    .badge-green { background: #d3f9d8; color: #2b8a3e; }
+    .badge-blue { background: #d0ebff; color: #1864ab; }
+    .badge-orange { background: #ffe8cc; color: #d9480f; }
+    .badge-purple { background: #e5dbff; color: #5f3dc4; }
+    .badge-red { background: #ffe3e3; color: #c92a2a; }
+    pre { background: var(--code-bg); color: var(--code-text); padding: 20px; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; line-height: 1.6; margin: 12px 0; }
+    code { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+    th { background: var(--secondary); color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+    tr:nth-child(even) td { background: #f3f4f6; }
+    .folder-tree { font-family: monospace; font-size: 0.9rem; background: var(--code-bg); color: #a6e3a1; padding: 24px; border-radius: 8px; line-height: 1.8; }
+    .comparison-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    @media (max-width: 768px) { .comparison-grid { grid-template-columns: 1fr; } header h1 { font-size: 1.8rem; } }
+    .stat { text-align: center; padding: 20px; }
+    .stat-number { font-size: 2.5rem; font-weight: 700; color: var(--primary); }
+    .stat-label { font-size: 0.9rem; color: #666; margin-top: 4px; }
+    footer { background: var(--secondary); color: #aaa; text-align: center; padding: 24px; font-size: 0.9rem; }
+    .tag { background: #e9ecef; color: #495057; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-family: monospace; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ Playwright JavaScript Automation Framework</h1>
+  <p>Complete Enterprise-Grade Test Automation | OrangeHRM Demo | Author: <strong>navaneeth</strong></p>
+  <p style="margin-top:8px; font-size:0.95rem; opacity:0.8;">Version 1.0.0 &nbsp;|&nbsp; Playwright v1.50+ &nbsp;|&nbsp; Node.js &nbsp;|&nbsp; POM Architecture</p>
+</header>
+
+<nav>
+  <a href="#overview">Overview</a>
+  <a href="#structure">Structure</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#features">Features</a>
+  <a href="#configuration">Configuration</a>
+  <a href="#tests">Test Suites</a>
+  <a href="#mssql">MSSQL</a>
+  <a href="#allure">Allure</a>
+  <a href="#execution">Execution</a>
+  <a href="#comparison">Comparison</a>
+</nav>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <h2>📊 Framework Overview</h2>
+    <div class="grid">
+      <div class="card stat">
+        <div class="stat-number">98</div>
+        <div class="stat-label">Automated Test Cases</div>
+      </div>
+      <div class="card stat">
+        <div class="stat-number">12</div>
+        <div class="stat-label">Test Spec Files</div>
+      </div>
+      <div class="card stat">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Browser Configs</div>
+      </div>
+      <div class="card stat">
+        <div class="stat-number">17</div>
+        <div class="stat-label">Topic Areas Covered</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Application Under Test</h3>
+      <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Base URL</td><td><code>https://opensource-demo.orangehrmlive.com</code></td></tr>
+        <tr><td>Username</td><td><code>Admin</code></td></tr>
+        <tr><td>Password</td><td><code>admin123</code></td></tr>
+        <tr><td>Modules Tested</td><td>Login, Dashboard, PIM, Admin, Leave, Time</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- PROJECT STRUCTURE -->
+  <section id="structure">
+    <h2>📁 Project Structure</h2>
+    <div class="folder-tree">
+Playwright_JavaScript/
+├── 📄 package.json            ← npm project config, scripts, dependencies
+├── 📄 playwright.config.js    ← Global Playwright config, browsers, reporters
+├── 📄 .env                    ← Environment variables (credentials, DB)
+├── 📄 .gitignore              ← Ignored files/folders
+│
+├── 📁 locators/               ← Element selectors (separated from page logic)
+│   ├── LoginLocators.js
+│   ├── DashboardLocators.js
+│   ├── PIMLocators.js
+│   └── AdminLocators.js
+│
+├── 📁 pages/                  ← Page Object Model classes
+│   ├── BasePage.js            ← Parent class with shared methods
+│   ├── LoginPage.js
+│   ├── DashboardPage.js
+│   ├── PIMPage.js
+│   └── AdminPage.js
+│
+├── 📁 tests/                  ← Test specification files
+│   ├── login.spec.js
+│   ├── locatorStrategies.spec.js
+│   ├── windowsAndTabs.spec.js
+│   ├── alerts.spec.js
+│   ├── waits.spec.js
+│   ├── actions.spec.js
+│   ├── javaScriptExecution.spec.js
+│   ├── screenshotsAndVideo.spec.js
+│   ├── dropdownsAndCheckboxes.spec.js
+│   ├── keyboardAndScroll.spec.js
+│   ├── datePicker.spec.js
+│   ├── assertions.spec.js
+│   ├── annotationsAndTags.spec.js
+│   ├── pim.spec.js
+│   ├── admin.spec.js
+│   ├── networkAndAPI.spec.js
+│   └── dependencyTests.spec.js
+│
+├── 📁 fixtures/               ← Custom test fixtures (page objects + data)
+│   └── testFixtures.js
+│
+├── 📁 utils/                  ← Reusable utilities
+│   ├── helpers.js             ← Date, random, file, retry utilities
+│   └── dbUtils.js             ← MSSQL database integration
+│
+├── 📁 test-data/              ← External test data
+│   ├── users.json
+│   └── testConfig.json
+│
+├── 📁 screenshots/            ← Captured screenshots
+├── 📁 videos/                 ← Recorded test videos
+├── 📁 allure-results/         ← Allure raw output
+├── 📁 allure-report/          ← Generated Allure HTML report
+├── 📁 test-results/           ← Playwright JSON/trace results
+└── 📁 docs/                   ← Documentation
+    ├── scenarios.csv
+    ├── scenarios.md
+    └── framework.html         ← This file
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section id="architecture">
+    <h2>🏗️ POM Architecture</h2>
+    <div class="card">
+      <h3>Page Object Model Design</h3>
+      <p>The framework follows <strong>strict POM (Page Object Model)</strong> separation:</p>
+      <ul>
+        <li><strong>Locators</strong> — Pure selector strings, no logic. Easy to maintain when UI changes.</li>
+        <li><strong>Pages</strong> — Business actions using locators. Each page class extends <code>BasePage</code>.</li>
+        <li><strong>Tests</strong> — Only assertions and orchestration. No selectors or raw page operations.</li>
+        <li><strong>Fixtures</strong> — Playwright extended fixtures providing pre-authenticated page objects.</li>
+        <li><strong>Utils</strong> — Helper functions, DB utilities, shared across all layers.</li>
+      </ul>
+      <h3>Data Flow</h3>
+      <pre><code>Test Spec
+  └── fixture (authenticatedDashboard)
+        └── LoginPage.login(username, password)
+              └── LoginLocators.usernameInput
+        └── DashboardPage.goToPIM()
+              └── DashboardLocators.pimNav
+  └── assertion with expect()</code></pre>
+    </div>
+    <div class="card">
+      <h3>BasePage — Shared Methods</h3>
+      <div class="grid">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><code>navigateTo(url)</code></li>
+            <li><code>goBack() / goForward()</code></li>
+            <li><code>reload()</code></li>
+          </ul>
+          <h4>Element Interaction</h4>
+          <ul>
+            <li><code>click(selector)</code></li>
+            <li><code>fill(selector, value)</code></li>
+            <li><code>hover(selector)</code></li>
+            <li><code>dragAndDrop(src, tgt)</code></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Waits</h4>
+          <ul>
+            <li><code>waitForSelector(sel, state)</code></li>
+            <li><code>waitForURL(pattern)</code></li>
+            <li><code>waitForLoadState(state)</code></li>
+          </ul>
+          <h4>JavaScript</h4>
+          <ul>
+            <li><code>executeScript(fn, ...args)</code></li>
+            <li><code>scrollToTop() / scrollToBottom()</code></li>
+            <li><code>scrollByPixels(x, y)</code></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Screenshots</h4>
+          <ul>
+            <li><code>takeScreenshot(name)</code></li>
+            <li><code>takeElementScreenshot(sel, name)</code></li>
+          </ul>
+          <h4>Alerts</h4>
+          <ul>
+            <li><code>acceptAlert()</code></li>
+            <li><code>dismissAlert()</code></li>
+            <li><code>getAlertText()</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYWRIGHT FEATURES -->
+  <section id="features">
+    <h2>⚡ Playwright Features Covered</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Locator Strategies</h3>
+        <ul>
+          <li><span class="tag">CSS</span> <code>.class</code>, <code>#id</code>, <code>[attr]</code></li>
+          <li><span class="tag">XPath</span> <code>//tag[@attr='val']</code></li>
+          <li><span class="tag">Role</span> <code>getByRole('button', {name})</code></li>
+          <li><span class="tag">Text</span> <code>getByText(text, {exact})</code></li>
+          <li><span class="tag">Placeholder</span> <code>getByPlaceholder(text)</code></li>
+          <li><span class="tag">Label</span> <code>getByLabel(text)</code></li>
+          <li><span class="tag">Filter</span> <code>.filter({hasText, has})</code></li>
+          <li><span class="tag">Chain</span> <code>parent.locator(child)</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Browser Support</h3>
+        <ul>
+          <li><span class="badge badge-green">Chromium</span> Desktop Chrome</li>
+          <li><span class="badge badge-orange">Firefox</span> Desktop Firefox</li>
+          <li><span class="badge badge-blue">WebKit</span> Desktop Safari</li>
+          <li><span class="badge badge-purple">Edge</span> Microsoft Edge (Chromium)</li>
+          <li><span class="badge badge-green">Mobile Chrome</span> Pixel 5</li>
+          <li><span class="badge badge-blue">Mobile Safari</span> iPhone 13</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Reporters</h3>
+        <ul>
+          <li><strong>List</strong> — Console output</li>
+          <li><strong>HTML</strong> — Built-in Playwright report</li>
+          <li><strong>Allure</strong> — Rich interactive report</li>
+          <li><strong>JSON</strong> — Machine-readable results</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Test Annotations</h3>
+        <ul>
+          <li><code>test.skip()</code> — Skip test</li>
+          <li><code>test.fixme()</code> — Known failure</li>
+          <li><code>test.fail()</code> — Expected failure</li>
+          <li><code>test.slow()</code> — Triple timeout</li>
+          <li><code>testInfo.attach()</code> — Attach file</li>
+          <li><code>testInfo.annotations.push()</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Network Capabilities</h3>
+        <ul>
+          <li>Request/response monitoring</li>
+          <li>API response mocking with <code>route.fulfill()</code></li>
+          <li>Request abortion <code>route.abort()</code></li>
+          <li>Header modification <code>route.continue({headers})</code></li>
+          <li>Direct API calls via <code>request</code> fixture</li>
+          <li>Request timing analysis</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Assertions (expect)</h3>
+        <ul>
+          <li><code>toBeVisible</code> / <code>toBeHidden</code></li>
+          <li><code>toHaveText</code> / <code>toContainText</code></li>
+          <li><code>toHaveURL</code> / <code>toHaveTitle</code></li>
+          <li><code>toBeChecked</code> / <code>toBeEnabled</code></li>
+          <li><code>toHaveValue</code> / <code>toHaveAttribute</code></li>
+          <li><code>expect.soft()</code> — Non-blocking</li>
+          <li><code>expect.poll()</code> — Polling</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIGURATION -->
+  <section id="configuration">
+    <h2>⚙️ Configuration</h2>
+    <div class="card">
+      <h3>playwright.config.js — Key Settings</h3>
+      <table>
+        <tr><th>Property</th><th>Value</th><th>Purpose</th></tr>
+        <tr><td><code>testDir</code></td><td><code>./tests</code></td><td>Test file location</td></tr>
+        <tr><td><code>timeout</code></td><td><code>60000ms</code></td><td>Per-test timeout</td></tr>
+        <tr><td><code>retries</code></td><td><code>1 (2 on CI)</code></td><td>Auto-retry on failure</td></tr>
+        <tr><td><code>fullyParallel</code></td><td><code>false</code></td><td>Control parallelism</td></tr>
+        <tr><td><code>workers</code></td><td><code>4</code></td><td>Parallel workers</td></tr>
+        <tr><td><code>screenshot</code></td><td><code>only-on-failure</code></td><td>Capture on fail</td></tr>
+        <tr><td><code>video</code></td><td><code>retain-on-failure</code></td><td>Record on fail</td></tr>
+        <tr><td><code>trace</code></td><td><code>on-first-retry</code></td><td>Trace collection</td></tr>
+        <tr><td><code>baseURL</code></td><td><code>https://opensource-demo.orangehrmlive.com</code></td><td>Root URL</td></tr>
+        <tr><td><code>viewport</code></td><td><code>1280×720</code></td><td>Browser window size</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Custom Fixtures — testFixtures.js</h3>
+      <p>Fixtures extend Playwright's built-in fixtures and provide ready-to-use page objects:</p>
+      <pre><code>const { test, expect } = require('../fixtures/testFixtures');
+
+test('my test', async ({ authenticatedDashboard }) => {
+  // dashboardPage is already logged in!
+  await authenticatedDashboard.goToPIM();
+});</code></pre>
+      <table>
+        <tr><th>Fixture Name</th><th>Description</th></tr>
+        <tr><td><code>loginPage</code></td><td>LoginPage instance</td></tr>
+        <tr><td><code>dashboardPage</code></td><td>DashboardPage instance</td></tr>
+        <tr><td><code>pimPage</code></td><td>PIMPage instance</td></tr>
+        <tr><td><code>adminPage</code></td><td>AdminPage instance</td></tr>
+        <tr><td><code>authenticatedPage</code></td><td>Raw page, pre-logged-in as Admin</td></tr>
+        <tr><td><code>authenticatedDashboard</code></td><td>DashboardPage, pre-logged-in</td></tr>
+        <tr><td><code>authenticatedPIM</code></td><td>PIMPage, pre-logged-in + navigated</td></tr>
+        <tr><td><code>authenticatedAdmin</code></td><td>AdminPage, pre-logged-in + navigated</td></tr>
+        <tr><td><code>userData</code></td><td>users.json test data</td></tr>
+        <tr><td><code>newEmployeeData</code></td><td>Dynamic employee data with timestamp</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- TEST SUITES -->
+  <section id="tests">
+    <h2>🧪 Test Suites Summary</h2>
+    <table>
+      <tr><th>File</th><th>Module</th><th>Tests</th><th>Tags</th><th>Highlights</th></tr>
+      <tr><td><code>login.spec.js</code></td><td>Login</td><td>11</td><td><span class="badge badge-green">@smoke</span><span class="badge badge-blue">@regression</span></td><td>Valid/invalid login, keyboard navigation</td></tr>
+      <tr><td><code>locatorStrategies.spec.js</code></td><td>Locators</td><td>14</td><td><span class="badge badge-blue">@regression</span></td><td>All 14 locator types demonstrated</td></tr>
+      <tr><td><code>windowsAndTabs.spec.js</code></td><td>Windows</td><td>5</td><td><span class="badge badge-blue">@regression</span></td><td>Multi-tab, popup, context isolation</td></tr>
+      <tr><td><code>alerts.spec.js</code></td><td>Alerts</td><td>8</td><td><span class="badge badge-blue">@regression</span></td><td>Alert/Confirm/Prompt/Modal</td></tr>
+      <tr><td><code>waits.spec.js</code></td><td>Waits</td><td>10</td><td><span class="badge badge-blue">@regression</span></td><td>All wait types + auto-wait</td></tr>
+      <tr><td><code>actions.spec.js</code></td><td>Actions</td><td>10</td><td><span class="badge badge-blue">@regression</span></td><td>Hover, drag, click coords, file upload</td></tr>
+      <tr><td><code>javaScriptExecution.spec.js</code></td><td>JS Execution</td><td>13</td><td><span class="badge badge-blue">@regression</span></td><td>evaluate, exposeFunction, addInitScript</td></tr>
+      <tr><td><code>screenshotsAndVideo.spec.js</code></td><td>Screenshots</td><td>9</td><td><span class="badge badge-blue">@regression</span></td><td>Full page, element, clip, attach</td></tr>
+      <tr><td><code>dropdownsAndCheckboxes.spec.js</code></td><td>Dropdowns</td><td>7</td><td><span class="badge badge-blue">@regression</span></td><td>Custom dropdown, checkbox, radio, toggle</td></tr>
+      <tr><td><code>keyboardAndScroll.spec.js</code></td><td>Keyboard/Scroll</td><td>15</td><td><span class="badge badge-blue">@regression</span></td><td>Keys, scroll, mouse wheel</td></tr>
+      <tr><td><code>datePicker.spec.js</code></td><td>Date Picker</td><td>8</td><td><span class="badge badge-blue">@regression</span></td><td>Type, calendar, range, clear</td></tr>
+      <tr><td><code>assertions.spec.js</code></td><td>Assertions</td><td>16</td><td><span class="badge badge-blue">@regression</span></td><td>All expect() types, soft, poll</td></tr>
+      <tr><td><code>annotationsAndTags.spec.js</code></td><td>Annotations</td><td>9</td><td><span class="badge badge-green">@smoke</span><span class="badge badge-purple">@sanity</span></td><td>skip, fixme, fail, slow, parameterized</td></tr>
+      <tr><td><code>pim.spec.js</code></td><td>PIM</td><td>8</td><td><span class="badge badge-blue">@regression</span></td><td>Add/search/table operations via fixture</td></tr>
+      <tr><td><code>admin.spec.js</code></td><td>Admin</td><td>9</td><td><span class="badge badge-blue">@regression</span></td><td>User management, filters, job titles</td></tr>
+      <tr><td><code>networkAndAPI.spec.js</code></td><td>Network</td><td>8</td><td><span class="badge badge-blue">@regression</span></td><td>Route intercept, mock, block, API call</td></tr>
+      <tr><td><code>dependencyTests.spec.js</code></td><td>Dependency</td><td>7</td><td><span class="badge badge-blue">@regression</span></td><td>Serial tests, lifecycle hooks</td></tr>
+    </table>
+  </section>
+
+  <!-- MSSQL INTEGRATION -->
+  <section id="mssql">
+    <h2>🗄️ MSSQL Database Integration</h2>
+    <div class="card">
+      <h3>Setup and Configuration</h3>
+      <p>The <code>utils/dbUtils.js</code> module provides a complete MSSQL integration layer using the <code>mssql</code> npm package.</p>
+      <pre><code>// Configure in .env
+DB_SERVER=localhost
+DB_DATABASE=OrangeHRM_DB
+DB_PORT=1433
+DB_USER=sa
+DB_PASSWORD=YourPass
+
+// Or in test-data/testConfig.json (db section)</code></pre>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Available Methods</h3>
+        <ul>
+          <li><code>connect()</code> — Create connection pool</li>
+          <li><code>query(sql, params)</code> — SELECT query</li>
+          <li><code>execute(sql, params)</code> — INSERT/UPDATE/DELETE</li>
+          <li><code>getScalar(sql, params)</code> — Single value</li>
+          <li><code>exists(table, cond, params)</code> — Boolean check</li>
+          <li><code>executeStoredProcedure(name, params)</code></li>
+          <li><code>runTransaction(fn)</code> — Atomic operations</li>
+          <li><code>close()</code> — Release pool</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Usage in Tests</h3>
+        <pre><code>const db = require('../utils/dbUtils');
+
+// In test
+const users = await db.query(
+  'SELECT * FROM ohrm_user WHERE user_name = @u',
+  { u: 'Admin' }
+);
+expect(users.length).toBeGreaterThan(0);
+
+// Cleanup
+await db.execute(
+  'DELETE FROM test_data WHERE id = @id',
+  { id: testId }
+);
+await db.close();</code></pre>
+      </div>
+    </div>
+    <div class="card">
+      <h3>OrangeHRM Key Tables</h3>
+      <table>
+        <tr><th>Table</th><th>Description</th></tr>
+        <tr><td><code>ohrm_user</code></td><td>System users (username, role, status)</td></tr>
+        <tr><td><code>hs_hr_employee</code></td><td>Employee records</td></tr>
+        <tr><td><code>ohrm_job_title</code></td><td>Job titles</td></tr>
+        <tr><td><code>ohrm_leave</code></td><td>Leave requests</td></tr>
+        <tr><td><code>ohrm_subunit</code></td><td>Organization sub-units</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ALLURE REPORTING -->
+  <section id="allure">
+    <h2>📈 Allure Playwright Reporting</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Setup</h3>
+        <pre><code>// Installed as devDependency
+"allure-playwright": "^3.0.6"
+"allure-commandline": "^2.32.0"
+
+// In playwright.config.js
+reporter: [
+  ['allure-playwright', {
+    outputFolder: 'allure-results',
+    environmentInfo: {
+      framework: 'Playwright',
+      language: 'JavaScript',
+    }
+  }]
+]</code></pre>
+      </div>
+      <div class="card">
+        <h3>Generate and View Report</h3>
+        <pre><code># After running tests:
+npm run allure:generate
+# Generates to allure-report/
+
+npm run allure:open
+# Opens in browser
+
+# Or serve live:
+npm run allure:serve</code></pre>
+      </div>
+      <div class="card">
+        <h3>Allure Features Used</h3>
+        <ul>
+          <li>Test labels (Story, Severity, Owner)</li>
+          <li>Steps annotation via <code>testInfo.annotations</code></li>
+          <li>Attachments (screenshots, logs)</li>
+          <li>Environment info panel</li>
+          <li>Suite grouping by describe blocks</li>
+          <li>Tag-based filtering (@smoke, @regression)</li>
+          <li>Pass/fail/skip statistics</li>
+          <li>Timeline view</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXECUTION GUIDE -->
+  <section id="execution">
+    <h2>🚀 Test Execution Guide</h2>
+    <div class="card">
+      <h3>Prerequisites</h3>
+      <ol>
+        <li>Install <strong>Node.js v18+</strong> from nodejs.org</li>
+        <li>Install <strong>Java 11+</strong> (required for Allure CLI)</li>
+        <li>Clone or download the framework</li>
+        <li>Run <code>npm install</code> in <code>Playwright_JavaScript/</code></li>
+        <li>Install browsers: <code>npx playwright install</code></li>
+        <li>Configure <code>.env</code> with your credentials</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Common CLI Commands</h3>
+      <table>
+        <tr><th>Command</th><th>Description</th></tr>
+        <tr><td><code>npm test</code></td><td>Run all tests (headless, default browser)</td></tr>
+        <tr><td><code>npm run test:headed</code></td><td>Run with visible browser window</td></tr>
+        <tr><td><code>npm run test:chromium</code></td><td>Run only on Chrome</td></tr>
+        <tr><td><code>npm run test:firefox</code></td><td>Run only on Firefox</td></tr>
+        <tr><td><code>npm run test:webkit</code></td><td>Run only on Safari/WebKit</td></tr>
+        <tr><td><code>npm run test:edge</code></td><td>Run only on Edge</td></tr>
+        <tr><td><code>npm run test:all-browsers</code></td><td>Run across all 3 browsers</td></tr>
+        <tr><td><code>npm run test:smoke</code></td><td>Run @smoke tagged tests only</td></tr>
+        <tr><td><code>npm run test:regression</code></td><td>Run @regression tagged tests only</td></tr>
+        <tr><td><code>npm run test:login</code></td><td>Run login test file only</td></tr>
+        <tr><td><code>npm run test:debug</code></td><td>Open Playwright inspector</td></tr>
+        <tr><td><code>npm run test:ui</code></td><td>Open Playwright UI mode</td></tr>
+        <tr><td><code>npm run report:show</code></td><td>Open Playwright HTML report</td></tr>
+        <tr><td><code>npm run allure:generate</code></td><td>Build Allure report from results</td></tr>
+        <tr><td><code>npm run allure:open</code></td><td>Open Allure report in browser</td></tr>
+        <tr><td><code>npm run codegen</code></td><td>Launch Playwright codegen recorder</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Advanced CLI Options</h3>
+      <pre><code># Run a specific test by title (grep)
+npx playwright test --grep "valid login"
+
+# Run specific file and browser
+npx playwright test tests/login.spec.js --project=firefox
+
+# Run with specific workers
+npx playwright test --workers=2
+
+# Update snapshots
+npx playwright test --update-snapshots
+
+# Show test report after run
+npx playwright test --reporter=html
+
+# Run tests with trace always on
+npx playwright test --trace on
+
+# List all tests without running
+npx playwright test --list
+
+# Run in CI mode
+CI=true npx playwright test</code></pre>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section id="comparison">
+    <h2>🔄 Selenium vs Cypress vs Playwright</h2>
+    <div class="comparison-grid">
+      <div class="card">
+        <h3 style="color:#e74c3c;">🦎 Selenium</h3>
+        <ul>
+          <li><strong>Language:</strong> Java, Python, C#, JS, Ruby</li>
+          <li><strong>Protocol:</strong> WebDriver (JSON Wire / W3C)</li>
+          <li><strong>Browsers:</strong> All via drivers</li>
+          <li><strong>Architecture:</strong> Client-Server via browser drivers</li>
+          <li><strong>Waits:</strong> Explicit / Fluent / Implicit</li>
+          <li><strong>Parallelism:</strong> Selenium Grid</li>
+          <li><strong>iFrame/Shadow:</strong> Manual switch needed</li>
+          <li><strong>Network:</strong> Limited (BrowserMob Proxy)</li>
+          <li><strong>Reporting:</strong> ExtentReports, TestNG, Allure</li>
+          <li><strong>Speed:</strong> Moderate</li>
+          <li><strong>Mobile:</strong> Appium needed</li>
+          <li><strong>Community:</strong> Very large, mature</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:#27ae60;">🌲 Cypress</h3>
+        <ul>
+          <li><strong>Language:</strong> JavaScript only</li>
+          <li><strong>Protocol:</strong> Direct browser integration (no WebDriver)</li>
+          <li><strong>Browsers:</strong> Chrome, Edge, Firefox, Electron</li>
+          <li><strong>Architecture:</strong> Runs inside browser</li>
+          <li><strong>Waits:</strong> Automatic retry / cy.wait()</li>
+          <li><strong>Parallelism:</strong> Cypress Cloud (paid)</li>
+          <li><strong>iFrame:</strong> Limited support</li>
+          <li><strong>Network:</strong> cy.intercept() (excellent)</li>
+          <li><strong>Reporting:</strong> Mocha, Mochawesome, Allure</li>
+          <li><strong>Speed:</strong> Fast (same process)</li>
+          <li><strong>Mobile:</strong> No native support</li>
+          <li><strong>Limitation:</strong> No multi-tab, no cross-domain</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:#2980b9;">⚡ Playwright (This Framework)</h3>
+        <ul>
+          <li><strong>Language:</strong> JS, TS, Python, Java, C#</li>
+          <li><strong>Protocol:</strong> CDP + WebKit protocol</li>
+          <li><strong>Browsers:</strong> Chromium, Firefox, WebKit + Mobile</li>
+          <li><strong>Architecture:</strong> Out-of-process (more control)</li>
+          <li><strong>Waits:</strong> Fully automatic (actionability checks)</li>
+          <li><strong>Parallelism:</strong> Built-in workers</li>
+          <li><strong>iFrame/Shadow:</strong> First-class <code>frameLocator()</code></li>
+          <li><strong>Network:</strong> <code>page.route()</code> (excellent)</li>
+          <li><strong>Reporting:</strong> HTML, JSON, Allure, JUnit</li>
+          <li><strong>Speed:</strong> Very fast</li>
+          <li><strong>Multi-tab:</strong> ✅ Native support</li>
+          <li><strong>Cross-domain:</strong> ✅ Supported</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Feature Comparison Matrix</h3>
+      <table>
+        <tr><th>Feature</th><th>Selenium</th><th>Cypress</th><th>Playwright</th></tr>
+        <tr><td>Multi-language</td><td>✅</td><td>❌ (JS only)</td><td>✅</td></tr>
+        <tr><td>Safari / WebKit</td><td>✅ (partial)</td><td>✅</td><td>✅ (built-in)</td></tr>
+        <tr><td>Auto-waits</td><td>❌ (manual)</td><td>✅ (partial)</td><td>✅ (full)</td></tr>
+        <tr><td>Multi-tab/window</td><td>✅</td><td>❌</td><td>✅</td></tr>
+        <tr><td>Network Intercept</td><td>❌ (proxy)</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Parallel execution</td><td>Grid</td><td>Cloud (paid)</td><td>Built-in (free)</td></tr>
+        <tr><td>Mobile emulation</td><td>Appium</td><td>❌</td><td>✅ built-in</td></tr>
+        <tr><td>Video recording</td><td>❌ (plugin)</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Trace viewer</td><td>❌</td><td>❌</td><td>✅ unique</td></tr>
+        <tr><td>Screenshot</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>iFrame support</td><td>switch needed</td><td>limited</td><td>✅ frameLocator</td></tr>
+        <tr><td>Shadow DOM</td><td>JS execute</td><td>limited</td><td>✅ pierce</td></tr>
+        <tr><td>Component testing</td><td>❌</td><td>✅</td><td>✅ (experimental)</td></tr>
+        <tr><td>Speed</td><td>Medium</td><td>Fast</td><td>Very Fast</td></tr>
+        <tr><td>Setup effort</td><td>High</td><td>Low</td><td>Low</td></tr>
+        <tr><td>License</td><td>Apache 2.0</td><td>MIT</td><td>Apache 2.0</td></tr>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Playwright JavaScript Automation Framework &nbsp;|&nbsp; Author: <strong>navaneeth</strong> &nbsp;|&nbsp; Version 1.0.0 &nbsp;|&nbsp; MIT License</p>
+  <p style="margin-top:8px;">OrangeHRM Demo: https://opensource-demo.orangehrmlive.com &nbsp;|&nbsp; Playwright: https://playwright.dev</p>
+</footer>
+
+</body>
+</html>

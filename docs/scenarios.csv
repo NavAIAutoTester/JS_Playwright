@@ -1,0 +1,218 @@
+Test ID,Module,Test File,Test Name,Tags,Priority,Description,Expected Result,Status
+TC001,Login,login.spec.js,Valid login with correct credentials,@smoke @login,Critical,Login with Admin/admin123 credentials,Redirect to dashboard URL,Automated
+TC002,Login,login.spec.js,Login page logo is visible,@smoke @login,High,Verify OrangeHRM logo appears on login page,Logo element is visible,Automated
+TC003,Login,login.spec.js,Login using keyboard Tab and Enter keys,@regression @login,High,Navigate form with Tab key and submit with Enter,Successfully logged in,Automated
+TC004,Login,login.spec.js,Verify username placeholder text,@regression @login,Medium,Check placeholder attribute of username input,Placeholder = 'Username',Automated
+TC005,Login,login.spec.js,Verify password placeholder text,@regression @login,Medium,Check placeholder attribute of password input,Placeholder = 'Password',Automated
+TC006,Login,login.spec.js,Verify page title,@regression @login,Medium,Assert page title contains OrangeHRM,Title matches /OrangeHRM/,Automated
+TC007,Login,login.spec.js,Invalid username shows error,@regression @login,High,Login with wrong username,Error message displayed,Automated
+TC008,Login,login.spec.js,Invalid password shows error,@regression @login,High,Login with wrong password,Error 'Invalid credentials',Automated
+TC009,Login,login.spec.js,Empty credentials show error,@regression @login,High,Submit form with empty fields,Error message displayed,Automated
+TC010,Login,login.spec.js,Forgot password link navigates correctly,@regression @login,Medium,Click forgot password link,URL contains requestPasswordResetCode,Automated
+TC011,Login,login.spec.js,Logout and redirect to login page,@regression @login,High,Logout from dashboard,Redirect to login URL,Automated
+TC012,Locators,locatorStrategies.spec.js,Locate by CSS selector,@regression @locators,High,Use CSS class selector .orangehrm-login-button,Element visible,Automated
+TC013,Locators,locatorStrategies.spec.js,Locate by XPath,@regression @locators,High,Use XPath //input[@name='username'],Element visible and fillable,Automated
+TC014,Locators,locatorStrategies.spec.js,Locate by attribute (name),@regression @locators,High,Use [name='username'] attribute selector,Element visible,Automated
+TC015,Locators,locatorStrategies.spec.js,Locate by placeholder,@regression @locators,High,Use getByPlaceholder('Username'),Both inputs visible,Automated
+TC016,Locators,locatorStrategies.spec.js,Locate by role - button,@regression @locators,High,Use getByRole('button' name:'Login'),Button visible and enabled,Automated
+TC017,Locators,locatorStrategies.spec.js,Locate by text exact,@regression @locators,Medium,Use getByText with exact match,Link visible,Automated
+TC018,Locators,locatorStrategies.spec.js,Locate by text partial,@regression @locators,Medium,Use getByText with partial match,Link visible,Automated
+TC019,Locators,locatorStrategies.spec.js,Locate by label,@regression @locators,Medium,Use getByLabel for form field,Input visible,Automated
+TC020,Locators,locatorStrategies.spec.js,Locate by nth element,@regression @locators,Medium,Use .nth(0) to select first element,First input visible,Automated
+TC021,Locators,locatorStrategies.spec.js,Locate by filter has-text,@regression @locators,Medium,Use .filter({hasText:'Admin'}) chain,Link visible,Automated
+TC022,Locators,locatorStrategies.spec.js,Chain locators parent > child,@regression @locators,High,Chain table > row > cell locators,Cell visible,Automated
+TC023,Locators,locatorStrategies.spec.js,Count elements,@regression @locators,Medium,Count all input elements on page,Count > 0,Automated
+TC024,Locators,locatorStrategies.spec.js,Get all text content from list,@regression @locators,Medium,allTextContents() on nav items,Array not empty,Automated
+TC025,Windows,windowsAndTabs.spec.js,Open new tab via JS and switch context,@regression @windows,High,window.open in JS and context.waitForEvent,New tab title contains OrangeHRM,Automated
+TC026,Windows,windowsAndTabs.spec.js,Handle popup window from link click,@regression @windows,High,waitForEvent('page') on context,Popup URL contains orangehrm,Automated
+TC027,Windows,windowsAndTabs.spec.js,Multiple tabs - switch between them,@regression @windows,High,Open 3 tabs and verify each URL,All 3 tabs have correct URLs,Automated
+TC028,Windows,windowsAndTabs.spec.js,Isolated browser context - new window,@regression @windows,Medium,Two separate browser contexts,Login in one does not affect other,Automated
+TC029,Alerts,alerts.spec.js,Accept a JavaScript alert dialog,@regression @alerts,High,page.once('dialog') accept,Alert message captured correctly,Automated
+TC030,Alerts,alerts.spec.js,Dismiss a JavaScript confirm dialog,@regression @alerts,High,dialog.dismiss() on confirm type,Result is falsy,Automated
+TC031,Alerts,alerts.spec.js,Accept a JavaScript confirm dialog,@regression @alerts,High,dialog.accept() on confirm type,Result is truthy,Automated
+TC032,Alerts,alerts.spec.js,Handle prompt dialog and provide input,@regression @alerts,High,dialog.accept('navaneeth') on prompt,Result equals 'navaneeth',Automated
+TC033,Alerts,alerts.spec.js,Dismiss prompt dialog returns null,@regression @alerts,Medium,dialog.dismiss() on prompt,Result is null,Automated
+TC034,Alerts,alerts.spec.js,Handle OrangeHRM delete confirmation modal,@regression @alerts,High,Click delete and cancel in modal,Modal disappears after cancel,Automated
+TC035,Waits,waits.spec.js,Playwright auto-wait for element visibility,@regression @waits,High,Click link and expect header visible,Header is visible automatically,Automated
+TC036,Waits,waits.spec.js,waitForSelector - visible state,@regression @waits,High,page.waitForSelector with visible,Table appears on screen,Automated
+TC037,Waits,waits.spec.js,waitForURL after navigation,@regression @waits,High,page.waitForURL with glob pattern,URL matches pattern,Automated
+TC038,Waits,waits.spec.js,waitForFunction - custom DOM condition,@regression @waits,High,Wait until rows > 0 in DOM,Rows present in table,Automated
+TC039,Waits,waits.spec.js,waitForResponse - intercept API call,@regression @waits,Medium,page.waitForResponse with URL filter,Response status 200,Automated
+TC040,Waits,waits.spec.js,expect.poll - polling assertion,@regression @waits,Medium,expect.poll with timeout,Row count > 0 eventually,Automated
+TC041,Actions,actions.spec.js,Hover over navigation item,@regression @actions,High,locator.hover() on Admin link,Element remains visible,Automated
+TC042,Actions,actions.spec.js,Double-click to select text,@regression @actions,Medium,locator.dblclick() on input,Text selected,Automated
+TC043,Actions,actions.spec.js,Right-click to trigger context menu,@regression @actions,Low,locator.click({button:'right'}),Context menu appears,Automated
+TC044,Actions,actions.spec.js,Click with modifier key Ctrl+Click,@regression @actions,Medium,locator.click({modifiers:['Control']}),New tab opens,Automated
+TC045,Actions,actions.spec.js,Focus and blur events,@regression @actions,Medium,locator.focus() and toBeFocused,Focus switches correctly,Automated
+TC046,Actions,actions.spec.js,Drag and drop HTML5,@regression @actions,High,locator.dragTo(target),Element moved,Automated
+TC047,Actions,actions.spec.js,File upload via input,@regression @actions,High,fileInput.setInputFiles(),File accepted,Automated
+TC048,JS,javaScriptExecution.spec.js,Get page title using JS,@regression @js,Medium,page.evaluate(()=>document.title),Title contains OrangeHRM,Automated
+TC049,JS,javaScriptExecution.spec.js,Scroll to bottom using JS,@regression @js,Medium,window.scrollTo(0 scrollHeight),scrollY > 0,Automated
+TC050,JS,javaScriptExecution.spec.js,Highlight element using JS,@regression @js,Low,Change border/background via JS,Element has new style,Automated
+TC051,JS,javaScriptExecution.spec.js,Modify element text using JS,@regression @js,Low,h6.textContent = 'Modified',Text content updated,Automated
+TC052,JS,javaScriptExecution.spec.js,Pass arguments to evaluate,@regression @js,Medium,page.evaluate(fn arg),Function uses argument correctly,Automated
+TC053,JS,javaScriptExecution.spec.js,exposeFunction - Node from browser,@regression @js,Medium,page.exposeFunction with callback,Returns correct computed result,Automated
+TC054,JS,javaScriptExecution.spec.js,evaluateHandle - DOM element handle,@regression @js,Medium,page.evaluateHandle and evaluate,TagName is INPUT,Automated
+TC055,Screenshots,screenshotsAndVideo.spec.js,Full page screenshot,@regression @screenshots,High,page.screenshot({fullPage:true}),PNG file created,Automated
+TC056,Screenshots,screenshotsAndVideo.spec.js,Element screenshot,@regression @screenshots,High,locator.screenshot(),Element PNG created,Automated
+TC057,Screenshots,screenshotsAndVideo.spec.js,Screenshot with clipping,@regression @screenshots,Medium,screenshot with clip coordinates,Clipped PNG created,Automated
+TC058,Screenshots,screenshotsAndVideo.spec.js,Attach screenshot to report,@regression @screenshots,Medium,testInfo.attach() with screenshot,File attached to HTML report,Automated
+TC059,Dropdowns,dropdownsAndCheckboxes.spec.js,Select from custom dropdown,@regression @dropdowns,High,Click dropdown and select option,Selected value matches,Automated
+TC060,Dropdowns,dropdownsAndCheckboxes.spec.js,Verify dropdown option count,@regression @dropdowns,Medium,Count options in dropdown,Count > 0,Automated
+TC061,Checkboxes,dropdownsAndCheckboxes.spec.js,Check and uncheck table row checkbox,@regression @checkboxes,High,checkbox.check() and uncheck(),State toggles correctly,Automated
+TC062,Checkboxes,dropdownsAndCheckboxes.spec.js,Select all checkbox in table header,@regression @checkboxes,High,Header checkbox selects all rows,All rows checked,Automated
+TC063,Checkboxes,dropdownsAndCheckboxes.spec.js,Toggle create login switch,@regression @checkboxes,Medium,Click oxd-switch-input,State flips,Automated
+TC064,Keyboard,keyboardAndScroll.spec.js,Tab through form fields,@regression @keyboard,High,keyboard.press('Tab') navigation,Focus moves to next field,Automated
+TC065,Keyboard,keyboardAndScroll.spec.js,Press Enter to submit form,@regression @keyboard,High,keyboard.press('Enter') on form,Form submitted successfully,Automated
+TC066,Keyboard,keyboardAndScroll.spec.js,Press Escape to close dropdown,@regression @keyboard,High,keyboard.press('Escape'),Dropdown closes,Automated
+TC067,Keyboard,keyboardAndScroll.spec.js,Ctrl+A to select all text,@regression @keyboard,Medium,input.press('Control+A'),Text selected and replaceable,Automated
+TC068,Keyboard,keyboardAndScroll.spec.js,Type character by character,@regression @keyboard,Medium,pressSequentially with delay,Input has correct value,Automated
+TC069,Scroll,keyboardAndScroll.spec.js,Scroll to bottom of page,@regression @scroll,Medium,window.scrollTo(0 scrollHeight),scrollY > 0,Automated
+TC070,Scroll,keyboardAndScroll.spec.js,Scroll element into view,@regression @scroll,Medium,scrollIntoViewIfNeeded(),Element visible,Automated
+TC071,Scroll,keyboardAndScroll.spec.js,Mouse wheel scroll,@regression @scroll,Low,page.mouse.wheel(0 500),Page scrolls,Automated
+TC072,DatePicker,datePicker.spec.js,Type date directly into date input,@regression @datepicker,High,dateInput.fill('2025-12-31'),Value set in input,Automated
+TC073,DatePicker,datePicker.spec.js,Open calendar picker and select date,@regression @datepicker,High,Click calendar icon and select day,Date selected,Automated
+TC074,DatePicker,datePicker.spec.js,Navigate calendar months,@regression @datepicker,Medium,Click next/prev month buttons,Month changes,Automated
+TC075,DatePicker,datePicker.spec.js,Clear date input,@regression @datepicker,Medium,dateInput.clear(),Input value is empty,Automated
+TC076,DatePicker,datePicker.spec.js,Enter date range from-to,@regression @datepicker,High,Fill both from and to date inputs,Both values set,Automated
+TC077,Assertions,assertions.spec.js,toBeVisible and toBeHidden,@regression @assertions,High,expect(locator).toBeVisible(),Pass without timeout,Automated
+TC078,Assertions,assertions.spec.js,toHaveText exact match,@regression @assertions,High,expect(el).toHaveText('Dashboard'),Exact text matches,Automated
+TC079,Assertions,assertions.spec.js,toHaveURL page URL assertion,@regression @assertions,High,expect(page).toHaveURL(/dashboard/),URL matches regex,Automated
+TC080,Assertions,assertions.spec.js,Soft assertions continue on failure,@regression @assertions,Medium,expect.soft().toBeVisible,Test continues after soft fail,Automated
+TC081,Assertions,assertions.spec.js,expect.poll polling assertion,@regression @assertions,Medium,expect.poll with timeout/intervals,Eventually true,Automated
+TC082,Annotations,annotationsAndTags.spec.js,test.skip conditionally,@regression @annotations,Medium,test.skip(condition reason),Test marked as skipped,Automated
+TC083,Annotations,annotationsAndTags.spec.js,test.fixme mark as broken,@regression @annotations,Low,test.fixme(true reason),Test marked fixme in report,Automated
+TC084,Annotations,annotationsAndTags.spec.js,test.slow triples timeout,@regression @annotations,Low,test.slow(),Timeout tripled,Automated
+TC085,Annotations,annotationsAndTags.spec.js,Parameterized tests in loop,@regression @annotations,Medium,for..of loop with test(),Each URL tested,Automated
+TC086,PIM,pim.spec.js,Navigate to PIM module,@regression @pim,High,Click PIM nav link,URL contains pim,Automated
+TC087,PIM,pim.spec.js,Add new employee,@regression @pim,High,Fill and save add employee form,Redirect to personal details,Automated
+TC088,PIM,pim.spec.js,Search employee by name,@regression @pim,High,Type name in search and click Search,Results shown,Automated
+TC089,Admin,admin.spec.js,Navigate to Admin module,@regression @admin,High,Click Admin nav link,URL contains admin,Automated
+TC090,Admin,admin.spec.js,Search user by username,@regression @admin,High,Fill username and search,Result row visible,Automated
+TC091,Network,networkAndAPI.spec.js,Monitor all network requests,@regression @network,High,page.on('request') listener,Requests captured,Automated
+TC092,Network,networkAndAPI.spec.js,Intercept and mock API response,@regression @api,High,page.route with fulfill,Mock data returned,Automated
+TC093,Network,networkAndAPI.spec.js,Block image requests,@regression @network,Medium,page.route abort on images,Page loads without images,Automated
+TC094,Network,networkAndAPI.spec.js,Direct API call using request context,@regression @api,Medium,request.get() on URL,Status 200,Automated
+TC095,Dependency,dependencyTests.spec.js,Serial step 1 - Login,@regression @dependency,High,Login action in step 1,Dashboard URL,Automated
+TC096,Dependency,dependencyTests.spec.js,Serial step 2 - Navigate PIM,@regression @dependency,High,Navigation in step 2,PIM URL,Automated
+TC097,Dependency,dependencyTests.spec.js,Serial step 3 - Add employee,@regression @dependency,High,Employee creation in step 3,Personal details URL,Automated
+TC098,Dependency,dependencyTests.spec.js,Lifecycle hooks beforeEach afterEach,@regression @dependency,Medium,Hooks fire before/after each test,Console logs confirmed,Automated
+TC099,Storage,storageState.spec.js,Save auth storage state to file,@regression @storage,High,Login and save context.storageState() to JSON file,File created with cookies and origins keys,Automated
+TC100,Storage,storageState.spec.js,Load saved storage state — skip login,@regression @storage,Critical,New context with storageState skips login entirely,Dashboard loads without visiting login page,Automated
+TC101,Storage,storageState.spec.js,Without storage state redirects to login,@regression @storage,High,Unauthenticated context navigates to dashboard,Redirected to login URL,Automated
+TC102,Storage,storageState.spec.js,Read all cookies after login,@regression @storage,High,context.cookies() returns all session cookies,Cookie count > 0 with name/value/domain,Automated
+TC103,Storage,storageState.spec.js,Filter cookies by domain from cookie list,@regression @storage,Medium,Filter context.cookies() list by domain substring,Domain-specific cookies returned,Automated
+TC104,Storage,storageState.spec.js,Add custom cookie and read it via JS,@regression @storage,High,context.addCookies() injects custom cookie,document.cookie contains injected value,Automated
+TC105,Storage,storageState.spec.js,Clear cookies causes session logout,@regression @storage,High,context.clearCookies() wipes session,Reload redirects to login page,Automated
+TC106,Storage,storageState.spec.js,Find a specific cookie by name,@regression @storage,Medium,Check cookie object has name/value/domain properties,All properties present,Automated
+TC107,Storage,storageState.spec.js,Write and read localStorage value,@regression @storage,High,localStorage.setItem via evaluate then getItem,Returns correct string value,Automated
+TC108,Storage,storageState.spec.js,Read all localStorage keys,@regression @storage,Medium,Iterate all localStorage keys via evaluate,Object of all key-value pairs returned,Automated
+TC109,Storage,storageState.spec.js,Remove localStorage key,@regression @storage,Medium,localStorage.removeItem via evaluate,getItem returns null after removal,Automated
+TC110,Storage,storageState.spec.js,Write and read sessionStorage value,@regression @storage,High,sessionStorage.setItem and getItem via evaluate,Returns correct string value,Automated
+TC111,Storage,storageState.spec.js,sessionStorage is isolated per tab,@regression @storage,High,Set sessionStorage in tab1 and read in tab2,tab2 returns null (isolated per tab),Automated
+TC112,Storage,storageState.spec.js,Clear all localStorage,@regression @storage,Medium,localStorage.clear() via evaluate,localStorage.length equals 0,Automated
+TC113,Storage,storageState.spec.js,Store JSON object in localStorage,@regression @storage,Medium,JSON.stringify object into localStorage,JSON.parse returns original object,Automated
+TC114,Emulation,emulation.spec.js,Pixel 5 — mobile viewport and user-agent,@regression @emulation,High,browser.newContext with devices[Pixel 5],Viewport matches Pixel 5 and UA contains Android,Automated
+TC115,Emulation,emulation.spec.js,iPhone 13 — iOS user-agent and touch,@regression @emulation,High,browser.newContext with devices[iPhone 13],UA contains iPhone/Safari and tap() works,Automated
+TC116,Emulation,emulation.spec.js,iPad Pro — landscape orientation,@regression @emulation,Medium,Swap width/height for landscape iPad viewport,Width > Height confirmed,Automated
+TC117,Emulation,emulation.spec.js,Dynamic viewport resize at runtime,@regression @emulation,High,page.setViewportSize() called twice mid-test,window.innerWidth reflects each resize,Automated
+TC118,Emulation,emulation.spec.js,Custom user-agent spoofing,@regression @emulation,Medium,browser.newContext with custom userAgent string,navigator.userAgent matches custom value,Automated
+TC119,Emulation,emulation.spec.js,Dark mode color scheme emulation,@regression @emulation,High,browser.newContext with colorScheme:'dark',matchMedia dark returns true + screenshot saved,Automated
+TC120,Emulation,emulation.spec.js,Light mode emulation,@regression @emulation,Medium,browser.newContext with colorScheme:'light',matchMedia light returns true,Automated
+TC121,Emulation,emulation.spec.js,Reduced motion media emulation,@regression @emulation,Medium,browser.newContext with reducedMotion:'reduce',matchMedia prefers-reduced-motion returns true,Automated
+TC122,Emulation,emulation.spec.js,Forced colors emulation — High Contrast,@regression @emulation,Medium,browser.newContext with forcedColors:'active',matchMedia forced-colors returns true,Automated
+TC123,Emulation,emulation.spec.js,Override media mid-test with emulateMedia(),@regression @emulation,High,page.emulateMedia() switches dark then light,matchMedia confirms each switch,Automated
+TC124,Emulation,emulation.spec.js,Spoof geolocation — New York USA,@regression @emulation,High,context with geolocation lat/lon and permissions,getCurrentPosition returns spoofed coords,Automated
+TC125,Emulation,emulation.spec.js,Update geolocation at runtime,@regression @emulation,Medium,context.setGeolocation() called mid-test,New coordinates returned after update,Automated
+TC126,Emulation,emulation.spec.js,Grant clipboard permissions,@regression @emulation,High,context permissions clipboard-read/write,navigator.clipboard.writeText and readText works,Automated
+TC127,Emulation,emulation.spec.js,Grant notifications permission,@regression @emulation,Medium,context permissions notifications,Notification.permission is granted or default,Automated
+TC128,Emulation,emulation.spec.js,Clear permissions mid-test,@regression @emulation,Medium,context.clearPermissions() removes geolocation,Subsequent geo request is denied/prompt,Automated
+TC129,Emulation,emulation.spec.js,French locale date formatting,@regression @emulation,Medium,browser.newContext with locale:'fr-FR',navigator.language is fr-FR and date formatted French,Automated
+TC130,Emulation,emulation.spec.js,Asia/Kolkata timezone emulation,@regression @emulation,Medium,browser.newContext with timezoneId:'Asia/Kolkata',Intl.DateTimeFormat resolves to Asia/Kolkata,Automated
+TC131,Emulation,emulation.spec.js,Offline network condition,@regression @emulation,High,context.setOffline(true) then navigate,Navigation throws error (expected offline),Automated
+TC132,Emulation,emulation.spec.js,Reconnect after offline mode,@regression @emulation,Medium,Toggle offline then online,Page still accessible after reconnect,Automated
+TC133,iFrame,iFrameAndShadowDOM.spec.js,Inject iframe and interact with its elements,@regression @iframe,High,Inject iframe via JS and use frameLocator(),Fill input and click button inside iframe,Automated
+TC134,iFrame,iFrameAndShadowDOM.spec.js,List all frames on current page,@regression @iframe,Medium,Inject 2 iframes and call page.frames(),Frame count >= 1 with name and URL info,Automated
+TC135,iFrame,iFrameAndShadowDOM.spec.js,Access main frame and verify URL,@regression @iframe,Medium,page.mainFrame().url(),Returns page URL containing orangehrmlive,Automated
+TC136,iFrame,iFrameAndShadowDOM.spec.js,Execute JS inside an injected iframe,@regression @iframe,High,Inject iframe then frame.evaluate() on its DOM,textContent read from inside frame,Automated
+TC137,iFrame,iFrameAndShadowDOM.spec.js,Target nth iframe with frameLocator,@regression @iframe,Medium,page.frameLocator().first() and .nth(1),Each frame's content accessible independently,Automated
+TC138,iFrame,iFrameAndShadowDOM.spec.js,Nested iFrames — double frameLocator chain,@regression @iframe,High,frameLocator().frameLocator() chain,Inner iframe button visible and clickable,Automated
+TC139,iFrame,iFrameAndShadowDOM.spec.js,Real-world frameLocator on W3Schools demo,@regression @iframe,Medium,page.frameLocator('#iframeResult') on W3Schools,Body of iframe visible and content readable,Automated
+TC140,Shadow,iFrameAndShadowDOM.spec.js,Create and interact with Shadow DOM element,@regression @shadow,High,Define custom element with shadow root and use >> pierce,Fill input and click button inside shadow DOM,Automated
+TC141,Shadow,iFrameAndShadowDOM.spec.js,Read Shadow DOM content via page.evaluate,@regression @shadow,High,host.shadowRoot.getElementById via evaluate,Text content from shadow DOM returned,Automated
+TC142,Shadow,iFrameAndShadowDOM.spec.js,Verify shadow root mode is open,@regression @shadow,Medium,Attach shadow {mode:'open'} and check via evaluate,Returns 'open' confirming accessible shadow root,Automated
+TC143,Shadow,iFrameAndShadowDOM.spec.js,Read CSS custom properties from OrangeHRM theme,@regression @shadow,Low,getComputedStyle on :root for CSS vars,--oxd-primary-color and font-size vars readable,Automated
+TC144,Downloads,downloadsAndUploads.spec.js,Download from dynamically created link,@regression @downloads,High,Blob URL + anchor click triggers download event,File saved with correct name and CSV content,Automated
+TC145,Downloads,downloadsAndUploads.spec.js,Download JSON file and parse content,@regression @downloads,High,Blob JSON download via anchor,Parsed JSON matches original object structure,Automated
+TC146,Downloads,downloadsAndUploads.spec.js,Detect failed download gracefully,@regression @downloads,Medium,Download a 404 URL and check download.failure(),Returns null or error string without crash,Automated
+TC147,Downloads,downloadsAndUploads.spec.js,Download file and verify path() is accessible,@regression @downloads,High,download.path() returns Playwright temp path,File readable at temp path + saveAs succeeds,Automated
+TC148,Downloads,downloadsAndUploads.spec.js,OrangeHRM PIM export employee list,@regression @downloads,Medium,Click export button if available on PIM page,File downloaded or table still visible,Automated
+TC149,Uploads,downloadsAndUploads.spec.js,Upload profile photo to Add Employee form,@regression @uploads,High,fileInput.setInputFiles() with PNG buffer,files.length equals 1 after upload,Automated
+TC150,Uploads,downloadsAndUploads.spec.js,Upload file from disk path,@regression @uploads,High,setInputFiles(filePath) with real disk file,files[0].name matches uploaded filename,Automated
+TC151,Uploads,downloadsAndUploads.spec.js,Upload multiple files simultaneously,@regression @uploads,High,setInputFiles([file1 file2 file3]) on multi input,files.length equals 3 with correct names,Automated
+TC152,Uploads,downloadsAndUploads.spec.js,Clear file input selection,@regression @uploads,Medium,setInputFiles([]) after initial selection,files.length returns to 0,Automated
+TC153,Uploads,downloadsAndUploads.spec.js,Drag-and-drop file upload via DataTransfer API,@regression @uploads,High,DataTransfer + DragEvent dispatch via evaluate,Drop zone text contains dropped filename,Automated
+TC154,Uploads,downloadsAndUploads.spec.js,Upload CSV with correct MIME type,@regression @uploads,Medium,setInputFiles with mimeType:'text/csv',files[0].type equals text/csv,Automated
+TC155,Trace,traceAndDebugging.spec.js,Manual trace recording — start/stop,@regression @trace,High,context.tracing.start() then stop() with path,ZIP file created and is non-empty,Automated
+TC156,Trace,traceAndDebugging.spec.js,Trace chunks — snapshot at each logical step,@regression @trace,High,startChunk()/stopChunk() for 3 separate steps,3 ZIP files created (login pim admin),Automated
+TC157,Trace,traceAndDebugging.spec.js,Attach trace to Playwright HTML report,@regression @trace,Medium,tracing.stop({path}) and testInfo.attach(),Trace zip visible in HTML report attachments,Automated
+TC158,Debugging,traceAndDebugging.spec.js,Capture all console messages,@regression @debugging,High,page.on('console') listener captures all types,log/warn/info messages captured in array,Automated
+TC159,Debugging,traceAndDebugging.spec.js,Capture console errors on page load,@regression @debugging,Medium,page.on('console') filtering for type==='error',Error array populated with page errors,Automated
+TC160,Debugging,traceAndDebugging.spec.js,Capture uncaught page errors,@regression @debugging,High,page.on('pageerror') + intentional throw,Error message captured with message and stack,Automated
+TC161,Debugging,traceAndDebugging.spec.js,Capture request failures,@regression @debugging,Medium,page.on('requestfailed') collects failed requests,Failures array populated with url and reason,Automated
+TC162,Debugging,traceAndDebugging.spec.js,Global dialog listener pattern,@regression @debugging,High,page.on('dialog') registered before trigger,Both alert and confirm captured in array,Automated
+TC163,Debugging,traceAndDebugging.spec.js,Slow-motion execution demo,@regression @debugging,Low,Deliberate waitForTimeout between steps,All steps complete with logged timestamps,Automated
+TC164,Debugging,traceAndDebugging.spec.js,Write debug artifact to testInfo output dir,@regression @debugging,Medium,testInfo.outputPath() + JSON write + attach,Artifact written and attached to report,Automated
+TC165,Debugging,traceAndDebugging.spec.js,Capture page performance metrics via CDP,@regression @debugging,Medium,performance.timing via evaluate on Chromium,domContentLoaded and loadEvent > 0,Automated
+TC166,Trace,traceAndDebugging.spec.js,Manual video recording via context option,@regression @trace,High,browser.newContext({recordVideo:{dir}}) + close,WebM file created in target directory,Automated
+TC167,Trace,traceAndDebugging.spec.js,Get video path and attach to report,@regression @trace,Medium,page.video().path() after context.close(),Video path returned and attached to report,Automated
+TC168,Accessibility,accessibility.spec.js,Capture full ARIA accessibility tree,@regression @a11y,High,page.accessibility.snapshot() on login page,Snapshot not null with role and name,Automated
+TC169,Accessibility,accessibility.spec.js,Snapshot specific element ARIA subtree,@regression @a11y,Medium,page.accessibility.snapshot({root:handle}),Input element snapshot has role and name,Automated
+TC170,Accessibility,accessibility.spec.js,Snapshot with interestingOnly=false (full tree),@regression @a11y,Low,snapshot({interestingOnly:false}) full DOM,Node count > 0 in full tree,Automated
+TC171,Accessibility,accessibility.spec.js,Login button has role='button',@regression @a11y,High,getByRole('button') and check tagName,Element tag is button,Automated
+TC172,Accessibility,accessibility.spec.js,Verify input type attributes for screen readers,@regression @a11y,High,getAttribute('type') on username and password,type='text' and type='password' respectively,Automated
+TC173,Accessibility,accessibility.spec.js,All links have accessible names,@regression @a11y,High,Check each link for text or aria-label,Count of empty-name links reported,Automated
+TC174,Accessibility,accessibility.spec.js,Images have alt attributes,@regression @a11y,High,Check all img elements for alt or aria-hidden,Missing alt count logged,Automated
+TC175,Accessibility,accessibility.spec.js,Form inputs have labels or placeholders,@regression @a11y,High,Check placeholder and aria-label on all inputs,Each input has at least one label mechanism,Automated
+TC176,Accessibility,accessibility.spec.js,Verify aria-required on required fields,@regression @a11y,Medium,Check required and aria-required attributes,Attributes logged for first 5 inputs,Automated
+TC177,Accessibility,accessibility.spec.js,Tab order — login form field sequence,@regression @a11y,High,Tab 10 times and record focused element sequence,Username tab index < Password tab index,Automated
+TC178,Accessibility,accessibility.spec.js,All buttons are keyboard-focusable,@regression @a11y,High,Check tabindex != -1 and not disabled on all buttons,All interactive buttons are focusable,Automated
+TC179,Accessibility,accessibility.spec.js,Focus is visible on focused elements,@regression @a11y,Medium,focus() then getComputedStyle for outline/box-shadow,Focus ring indicators detected,Automated
+TC180,Accessibility,accessibility.spec.js,Heading hierarchy is logical,@regression @a11y,High,Query all h1-h6 and check for skipped levels,No skipped heading levels,Automated
+TC181,Accessibility,accessibility.spec.js,Landmark regions exist on dashboard,@regression @a11y,High,Check role=main/navigation/banner via evaluate,At least navigation landmark found,Automated
+TC182,Accessibility,accessibility.spec.js,Page title is descriptive,@regression @a11y,High,page.title() returns non-empty meaningful string,Title contains OrangeHRM,Automated
+TC183,Accessibility,accessibility.spec.js,HTML lang attribute is set,@regression @a11y,High,document.documentElement.lang is non-empty,lang attribute length > 0,Automated
+TC184,Accessibility,accessibility.spec.js,Color contrast — read computed CSS on key elements,@regression @a11y,Medium,getComputedStyle on login button for color/background,CSS color and background values readable,Automated
+TC185,CustomMatchers,customMatchers.spec.js,Custom toBeInViewport — login button,@regression @matchers,High,expect.extend() toBeInViewport custom matcher,Login button confirmed in viewport,Automated
+TC186,CustomMatchers,customMatchers.spec.js,Custom toHaveTextTrimmed — dashboard header,@regression @matchers,High,Custom matcher trims whitespace before comparing,Trimmed text equals 'Dashboard',Automated
+TC187,CustomMatchers,customMatchers.spec.js,Custom toHaveAttributeContaining — logo src,@regression @matchers,Medium,Custom matcher checks attribute substring,Logo src contains 'orange',Automated
+TC188,CustomMatchers,customMatchers.spec.js,Custom toHaveCountGreaterThan — inputs,@regression @matchers,Medium,Custom matcher checks locator count > n,Input count > 0 on login page,Automated
+TC189,CustomMatchers,customMatchers.spec.js,Custom toBeLoggedIn — after login,@regression @matchers,High,Business-rule custom matcher checks dashboard URL,Page URL contains dashboard/pim/admin,Automated
+TC190,CustomMatchers,customMatchers.spec.js,Custom toBeValidEmail — value assertion,@regression @matchers,Medium,Regex-based email validation custom matcher,Valid emails pass and invalid fail,Automated
+TC191,CustomMatchers,customMatchers.spec.js,Custom toBeWithinRange — numeric range,@regression @matchers,Medium,Range custom matcher on nav item count,Count within [5 20] range,Automated
+TC192,CustomMatchers,customMatchers.spec.js,Soft assertions — multiple checks without stopping,@regression @matchers,High,expect.configure({soft:true}) on multiple locators,All soft assertions evaluated before reporting,Automated
+TC193,CustomMatchers,customMatchers.spec.js,expect.poll — wait for dynamic row count,@regression @matchers,High,expect.poll with timeout and intervals,Row count > 0 resolved by polling,Automated
+TC194,CustomMatchers,customMatchers.spec.js,toMatchSnapshot — text snapshot of nav menu,@regression @matchers,High,allTextContents() compared to .txt snapshot,Text matches baseline on re-run,Automated
+TC195,CustomMatchers,customMatchers.spec.js,toMatchSnapshot — dashboard screenshot regression,@regression @matchers,High,expect(page).toHaveScreenshot() visual comparison,Screenshot within 10% pixel difference,Automated
+TC196,CustomMatchers,customMatchers.spec.js,expect.configure — soft + timeout preset,@regression @matchers,Medium,expect.configure({soft:true timeout:3000}),Pre-configured instance used across assertions,Automated
+TC197,CustomMatchers,customMatchers.spec.js,Reusable assertion helper functions,@regression @matchers,High,assertTableHasData() helper called in test,Table has data rows and expected headers,Automated
+TC198,Advanced,advancedPlaywright.spec.js,CDP getVersion via protocol command,@regression @advanced,High,context.newCDPSession + Browser.getVersion,Product contains Chrome on Chromium,Automated
+TC199,Advanced,advancedPlaywright.spec.js,CDP throttle network to slow 3G,@regression @advanced,High,Network.emulateNetworkConditions via CDP,Page loads with artificial latency,Automated
+TC200,Advanced,advancedPlaywright.spec.js,CDP collect JavaScript coverage,@regression @advanced,Medium,Profiler.startPreciseCoverage via CDP,Coverage data for >0 scripts returned,Automated
+TC201,Advanced,advancedPlaywright.spec.js,Mock system date with page.clock.install(),@regression @advanced,High,page.clock.install({time:fixedDate}),new Date().getFullYear() returns mocked year,Automated
+TC202,Advanced,advancedPlaywright.spec.js,Advance clock by 5 seconds — tick(),@regression @advanced,High,page.clock.tick(5000) fast-forwards time,Date.now() difference >= 5000ms,Automated
+TC203,Advanced,advancedPlaywright.spec.js,Fast-forward all pending timers — runAllTimers(),@regression @advanced,High,clock.runAllTimers() fires 10s timeout instantly,__timerFired is true immediately,Automated
+TC204,Advanced,advancedPlaywright.spec.js,Set fixed time with setFixedTime(),@regression @advanced,Medium,page.clock.setFixedTime(new Date('2030-12-25')),getFullYear() returns 2030,Automated
+TC205,Advanced,advancedPlaywright.spec.js,page.addStyleTag() inject custom CSS,@regression @advanced,High,addStyleTag({content:css}) changes computed style,Logo border is red per injected CSS,Automated
+TC206,Advanced,advancedPlaywright.spec.js,page.addStyleTag() inject from URL,@regression @advanced,Medium,addStyleTag({url:googleFonts}) + body font override,Body fontFamily contains Roboto,Automated
+TC207,Advanced,advancedPlaywright.spec.js,page.addScriptTag() inject inline script,@regression @advanced,High,addScriptTag({content}) sets window globals,Injected object and helper function work correctly,Automated
+TC208,Advanced,advancedPlaywright.spec.js,context.addInitScript() inject before page load,@regression @advanced,High,addInitScript sets window.__ENV__ before navigation,__ENV__ equals 'playwright-test' after load,Automated
+TC209,Advanced,advancedPlaywright.spec.js,Middle mouse button click,@regression @advanced,Low,page.mouse.click with button:'middle',Page remains on dashboard without navigation,Automated
+TC210,Advanced,advancedPlaywright.spec.js,Shift+Click for range selection,@regression @advanced,Medium,checkbox.click({modifiers:['Shift']}) on row,Range of rows selected,Automated
+TC211,Advanced,advancedPlaywright.spec.js,Smooth pointer trajectory with mouse.move steps,@regression @advanced,Low,page.mouse.move(x y {steps:20}) multiple times,Mouse trajectory completed without error,Automated
+TC212,Advanced,advancedPlaywright.spec.js,Mouse wheel at element location,@regression @advanced,Medium,page.mouse.move then page.mouse.wheel,window.scrollY increases after wheel,Automated
+TC213,Advanced,advancedPlaywright.spec.js,Parallel page actions with Promise.all,@regression @advanced,High,Promise.all login on 3 pages simultaneously,All 3 pages land on dashboard URL,Automated
+TC214,Advanced,advancedPlaywright.spec.js,Race condition — Promise.race across pages,@regression @advanced,Medium,Promise.race between 2 page navigations,Winner page URL contains orangehrmlive,Automated
+TC215,Advanced,advancedPlaywright.spec.js,Modify API response body in-flight,@regression @advanced,High,page.route() + route.fetch() + route.fulfill(json),Fake user injected into API response,Automated
+TC216,Advanced,advancedPlaywright.spec.js,Simulate slow API response with route delay,@regression @advanced,High,page.route() with 500ms setTimeout before continue,Login completes with artificial delay,Automated
+TC217,Advanced,advancedPlaywright.spec.js,Route whitelist — allow HTML block others,@regression @advanced,Medium,page.route abort images/fonts/styles,Blocked resources count > 0,Automated

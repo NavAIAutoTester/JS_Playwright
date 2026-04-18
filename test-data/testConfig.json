@@ -1,0 +1,35 @@
+{
+  "baseURL": "https://opensource-demo.orangehrmlive.com",
+  "credentials": {
+    "username": "Admin",
+    "password": "admin123"
+  },
+  "timeouts": {
+    "short": 3000,
+    "medium": 10000,
+    "long": 30000
+  },
+  "retries": 1,
+  "screenshotDir": "screenshots",
+  "videoDir": "videos",
+  "allureResultsDir": "allure-results",
+  "db": {
+    "server": "localhost",
+    "database": "OrangeHRM_DB",
+    "port": 1433,
+    "user": "sa",
+    "password": "your_password_here",
+    "options": {
+      "encrypt": false,
+      "trustServerCertificate": true
+    }
+  },
+  "modules": {
+    "admin": "/web/index.php/admin/viewSystemUsers",
+    "pim": "/web/index.php/pim/viewEmployeeList",
+    "leave": "/web/index.php/leave/viewLeaveList",
+    "time": "/web/index.php/time/viewEmployeeTimesheet",
+    "recruitment": "/web/index.php/recruitment/viewCandidates",
+    "dashboard": "/web/index.php/dashboard/index"
+  }
+}
